@@ -2,7 +2,7 @@
 
 **Live Website:** https://itsmeshoum.vercel.app/
 
-Shoumil Mandal’s personal developer workspace. Projects, research, student leadership, and ways to connect are organized as desktop apps.
+This is my personal developer workspace. Projects, research, student leadership, and ways to connect are organized as desktop apps.
 
 ## Run locally
 
