@@ -1,5 +1,7 @@
 # AFTERHOURS
 
+**Live Website:** https://itsmeshoum.vercel.app/
+
 Shoumil Mandal’s personal developer workspace. Projects, research, student leadership, and ways to connect are organized as desktop apps.
 
 ## Run locally
@@ -22,14 +24,20 @@ Music opens from the dock or Start menu. The Spotify preview player is opt-in an
 
 The desktop companion opens the portfolio assistant. It answers from `profile.js` and can open local apps and case files. Messages stay in memory for the current page session. The assistant uses local matching and does not require an external AI service.
 
-To enable full Spotify browser playback, in-app search, and account playlists, register the exact page URL (including its trailing slash) as a redirect in your Spotify app, then set its public client ID in `profile.js`. The local redirect is `http://127.0.0.1:4173/`. The site uses PKCE and never requires a client secret. Full playback needs an eligible Premium account, and account access depends on the Spotify app’s permissions. Without configuration, catalog search opens Spotify’s website and share links use the embedded preview. See [Spotify’s browser authorization guide](https://developer.spotify.com/personal/documentation/web-api/tutorials/user-authorization-with-pkce) and [Web Playback SDK](https://developer.spotify.com/personal/documentation/web-playback-sdk).
+To enable full Spotify browser playback, in-app search, and account playlists, register the exact page URL (including its trailing slash) as a redirect in your Spotify app, then set its public client ID in `profile.js`. The production redirect URL is `https://itsmeshoum.vercel.app/`. The local redirect is `http://127.0.0.1:4173/`. The site uses PKCE and never requires a client secret. Full playback needs an eligible Premium account, and account access depends on the Spotify app’s permissions. Without configuration, catalog search opens Spotify’s website and share links use the embedded preview. See [Spotify’s browser authorization guide](https://developer.spotify.com/personal/documentation/web-api/tutorials/user-authorization-with-pkce) and [Web Playback SDK](https://developer.spotify.com/personal/documentation/web-playback-sdk).
 
 Fall Line fills the Games window, which uses the same move, resize, minimize, maximize, and close controls as other apps. Click the turret to start, move the mouse to aim, and click anywhere in the playfield to fire. On touch screens, tap to aim and fire. You can also use the arrow keys and Space, or press M to mute.
 
 Desktop shortcuts can be reordered by dragging. Sticky notes and UI preferences are stored in the current browser and can be cleared or reset from Whiteboard. Hover over or focus the companion to reveal Reset position.
 
-## Public launch
+## Public Launch
 
-Import the GitHub repository in Vercel and leave the root directory at the repository root, where `index.html` and `vercel.json` live. The static configuration serves the root directly with no build step or environment variables. Review the hosted portfolio and its public résumé after deployment. If full Spotify playback is configured, add the final HTTPS homepage URL with its trailing slash to the Spotify app’s redirect URLs.
+AFTERHOURS is live and publicly accessible at:
 
-See [Vercel’s static site build settings](https://vercel.com/docs/builds/configure-a-build).
+**https://itsmeshoum.vercel.app/**
+
+The website is hosted on Vercel and deployed directly from the `main` branch of the [Portfolio-OS GitHub repository](https://github.com/shoum217-cpu/Portfolio-OS).
+
+The project uses a static configuration with no build step or environment variables. The repository root contains `index.html` and `vercel.json`.
+
+For deployment configuration, see [Vercel’s static site build settings](https://vercel.com/docs/builds/configure-a-build).
