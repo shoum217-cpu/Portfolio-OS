@@ -1,0 +1,10 @@
+/.vercel/
+/node_modules/
+.env
+.env.*
+!.env.example
+/AI_OS_MASTER_REBUILD_PROMPT.md
+/ASSET_MANIFEST.md
+/BASELINE_INVENTORY.md
+/PERSONALIZATION_AUDIT.md
+/PREVIEW_QA.md

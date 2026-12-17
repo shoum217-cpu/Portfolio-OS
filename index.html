@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Shoumil Mandal’s developer workspace. Explore full-stack and local AI projects, team research, and student leadership.">
+<meta property="og:title" content="Shoumil Mandal · AFTERHOURS">
+<meta property="og:description" content="A personal developer workspace for projects, experiments, and experiences.">
+<meta name="twitter:card" content="summary">
+<title>Shoumil Mandal · AFTERHOURS</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=profile-photo-spacing">
+<script defer src="profile.js?v=profile-photo"></script>
+<script defer src="music.js?v=2"></script>
+<script defer src="games.js?v=4"></script>
+<script defer src="assistant.js?v=4"></script>
+<script defer src="app.js?v=profile-photo"></script>
+</head>
+<body>
+<div class="wallpaper" aria-hidden="true"><div class="wallpaper-layer visible"></div><div class="wallpaper-layer"></div></div>
+<header class="system-bar">
+  <button id="home" class="brand" type="button" aria-label="Open About Me"><img id="brand-logo" src="assets/mark.svg" width="27" height="27" alt=""><span id="brand-name">AFTERHOURS</span></button>
+  <nav aria-label="Portfolio"><button data-app="projects">Work</button><button data-app="journey">Journey</button><button data-app="founder">About</button></nav>
+  <div class="system-actions">
+    <button id="search" class="search-button"><span data-icon="search"></span><span class="search-text">Search <kbd>Ctrl K</kbd></span></button>
+    <button id="themes" aria-label="Choose theme" aria-expanded="false"><span data-icon="moon"></span></button>
+    <div hidden id="theme-menu" class="popover" aria-label="Themes"><button data-theme-choice="day">Day</button><button data-theme-choice="night">Night</button><button data-theme-choice="dark">Dark</button></div>
+  </div>
+</header>
+<main id="desktop" class="desktop">
+ <div class="desktop-inner">
+  <h1 id="owner-name" class="sr-only">AFTERHOURS</h1>
+  <div class="desktop-widgets">
+    <button class="about-sticky" type="button" data-app="founder" aria-haspopup="dialog" aria-label="About me">
+      <span class="about-sticky-label">About me</span>
+      <strong id="about-sticky-name"></strong>
+      <span id="about-sticky-role" class="about-sticky-role"></span>
+      <span class="about-sticky-arrow" aria-hidden="true">↗</span>
+    </button>
+    <aside class="transmission panel" aria-labelledby="transmission-title">
+      <div class="widget-meta"><span class="widget-icon" data-icon="radio"></span><span id="widget-date"></span></div>
+      <h2 id="transmission-title">Daily Transmission</h2>
+      <p id="transmission-copy">Keep the work visible. Make the next step small enough to start.</p>
+      <button class="text-button" data-app="whiteboard" data-quick="true"><span aria-hidden="true">＋</span> Add a quick sticky</button>
+    </aside>
+  </div>
+  <section class="workspace" aria-labelledby="workspace-title">
+    <div class="workspace-heading"><h2 id="workspace-title">Desktop</h2></div>
+    <div id="app-grid" class="app-grid"></div>
+  </section>
+  <div class="desktop-foot"><span><i class="signal"></i> <span id="availability">Availability · TBD</span></span><span id="resume-link"></span></div>
+ </div>
+</main>
+<div id="window-layer"></div>
+<div class="bottom-controls">
+  <div class="companion">
+    <button id="companion" aria-label="Open portfolio assistant" aria-controls="assistant-panel" aria-expanded="false" title="Portfolio assistant • drag to move"><img id="companion-art" src="assets/companion/standing.webp" alt="" width="96" height="96"></button>
+    <div class="companion-tools"><button id="companion-reset" type="button">Reset position</button><button id="booking-demo" type="button">Preview booking notification</button></div>
+  </div>
+  <div class="taskbar" role="region" aria-label="Taskbar">
+    <div class="start-wrap">
+      <button id="start" class="start-button" type="button" title="Start" aria-label="Start" aria-controls="start-panel" aria-expanded="false"><span class="start-home-icon" data-icon="home" aria-hidden="true"></span></button>
+      <section id="start-panel" class="start-panel" aria-label="Start menu" hidden>
+        <div class="start-header"><img src="assets/mark.svg" alt="" width="34" height="34"><div><strong id="start-name">AFTERHOURS</strong><small id="start-owner"></small></div></div>
+        <nav id="start-apps" aria-label="All applications"></nav>
+        <div class="start-actions"><button id="start-search" type="button"><span data-icon="search"></span> Search</button><button id="start-desktop" type="button"><span data-icon="desktop"></span> Show desktop</button></div>
+      </section>
+    </div>
+    <nav class="dock" id="dock" aria-label="Pinned applications"></nav>
+    <nav id="running-apps" aria-label="Other open windows" hidden></nav>
+    <div class="taskbar-tray">
+      <time class="system-clock" id="clock"></time>
+      <button id="show-desktop" class="show-desktop" type="button" aria-label="Show desktop" title="Show desktop"><span data-icon="desktop"></span></button>
+    </div>
+  </div>
+</div>
+<section id="assistant-panel" class="assistant-panel" role="dialog" aria-labelledby="assistant-heading" hidden>
+  <header class="assistant-header">
+    <img src="assets/companion/sitting.webp" width="42" height="42" alt="">
+    <div><h2 id="assistant-heading">Portfolio assistant</h2><p>Ask about Shoumil or find your way around.</p></div>
+    <button id="assistant-dismiss" type="button" aria-label="Hide chat" title="Hide chat"><span aria-hidden="true">⌄</span></button>
+  </header>
+  <div id="assistant-content" class="assistant-content"></div>
+</section>
+<section id="music-deck" class="music-deck" aria-label="Playback toolbar" hidden>
+  <button id="music-prev" type="button" title="Previous queue item" aria-label="Previous queue item">⏮</button>
+  <button id="music-play" type="button">Play</button>
+  <button id="music-next" type="button" title="Next queue item" aria-label="Next queue item">⏭</button>
+  <button id="music-current" type="button" data-app="music" aria-label="Open Music app">Music</button>
+  <progress id="music-progress" value="0" max="1" aria-label="Playback progress"></progress>
+  <button id="music-panel-toggle" type="button" aria-expanded="false" aria-controls="spotify-panel">Player</button>
+  <button id="music-hide" type="button" aria-label="Hide playback toolbar">×</button>
+</section>
+<section id="spotify-panel" class="spotify-panel" aria-label="Spotify player" hidden>
+  <div class="spotify-panel-title"><strong>Spotify player</strong><button id="spotify-panel-close" type="button" aria-label="Hide Spotify player">×</button></div>
+  <div id="spotify-frame-host"></div>
+</section>
+<div id="booking-ping" class="booking-ping panel" hidden><span role="status">Booking notification demo.</span><button id="dismiss-ping" aria-label="Dismiss demo">×</button></div>
+<dialog id="palette" class="palette" aria-label="Search the desktop"><div class="palette-top"><span data-icon="search"></span><input id="query" type="search" aria-label="Search apps and commands" placeholder="Search apps and commands…" autocomplete="off"><button id="close-search" aria-label="Close search">Esc</button></div><div id="search-results"></div></dialog>
+<dialog id="boot" class="boot" aria-label="Loading portfolio"><img src="assets/mark.svg" alt="" width="52" height="52"><h2 id="boot-name">AFTERHOURS</h2><p>Loading the desktop.</p><button id="skip-boot" class="secondary">Skip boot</button></dialog>
+<div id="announcer" class="sr-only" role="status"></div>
+</body>
+</html>
