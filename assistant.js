@@ -51,6 +51,9 @@ function closeAssistantWord(word,expected) {
 
 const portfolioIntents = {
   repository:["repository","repo","source code","source files","github repo","where is the code","codebase"],
+  release:["release","released","version","v1.0.0","download","installer","install","runs on windows","work on windows","available for windows"],
+  website:["website","homepage","project site","landing page"],
+  capabilities:["features","capabilities","what can it do","what can documind do","understand images","read screenshots","analyze images","analyze screenshots","streaming","cancel","setup wizard","model management","authentication","semantic search","retrieval","rag","embeddings","quizzes","flashcards","summaries","offline","without internet"],
   stack:["stack","technology","technologies","built with","made with","tech","tools","frameworks","language","languages","what did he use","what did you use","powered by","implemented in"],
   contribution:["contribution","contributions","contributed","contribute","responsible for","role","part in","his part","your part","what part","what did he do","what did you do","what did shoumil do","what he did","worked on","do on","build on","who did what","built by","what did he build","what he built","what did he work on","did he make","did he build","did he create","did shoumil build","did he own","did he develop","did shoumil make","which bits","own work"],
   status:["status","outcome","results","working","offline","without internet","air gapped","live demo","demo link","deployed","deployment","publicly available","ready to use","is it live","is this live","is it online","can i try","where can i try","how can i use","can i use","does it run"],
@@ -75,7 +78,9 @@ function assistantNavigation(text,project,context) {
   if (!command) return null;
   const [,verb,target] = command;
   if (/^(?:how|why|when|where|who|what|whether|if)\b/.test(target)) return null;
+  if (project && target === normalizeAssistantText(project.name)) return assistantApp("projects","Open " + projectName(project),project);
   if (assistantMatcher(target)(...portfolioIntents.repository,...portfolioIntents.resume,...portfolioIntents.stack,...portfolioIntents.status,...portfolioIntents.contribution,...portfolioIntents.media)) return null;
+  if (project?.release && assistantMatcher(target)(...portfolioIntents.release,...portfolioIntents.website)) return null;
 
   const name = target.replace(/\b(?:the|my|me|a|an|please|now|for|about|section|page|app|window|folder|file|project|details|case study|case file)\b/g," ").replace(/\s+/g," ").trim();
   const direct = ["show me","show","view","let s see"].includes(verb);
@@ -126,13 +131,16 @@ function answerPortfolioQuestion(question) {
   const p = ownerProfile;
   const previousTopic = assistantTopic;
   assistantTopic = null;
+  const flagship = p.projects.find(item => item.featured);
   const project = p.projects.find(item => fuzzy(projectName(item)) ||
     (item.id === "findit" && fuzzy("find it","lost and found","campus lost and found")) ||
     (item.id === "documind" && fuzzy("docu mind","document assistant","study assistant","pdf assistant")) ||
-    (item.id === "zero-latency" && fuzzy("trajectory prediction","nuscenes","traffic prediction")));
+    (item.id === "zero-latency" && fuzzy("trajectory prediction","nuscenes","traffic prediction"))) ||
+    (mentions("flagship","main project","first featured project") ? flagship : null);
   const other = p.otherProjects.find(item => fuzzy(item.name));
   const contextual = mentions("it","its","this","that","its repo","the repo","the project","the team","his part","your part","he handle","what about the");
-  const scoped = has("repository") || has("stack") || has("contribution") || has("status") || has("media");
+  const scoped = has("repository") || has("stack") || has("contribution") || has("status") || has("media") ||
+    (assistantProject?.release && (has("release") || has("website") || has("capabilities")));
   const globalTopic = has("education") || has("contact") || has("club") || has("opportunities") || has("about") || has("interests") ||
     mentions("does he know","what languages","his skills","your skills","does shoumil know","what are his skills","is he familiar with");
   const context = project || (!other && !globalTopic && (contextual || scoped && !mentions("his skills","your skills","all projects","other projects","what languages")) ? assistantProject : null);
@@ -157,15 +165,26 @@ function answerPortfolioQuestion(question) {
     const actions = [assistantApp("projects","Open " + name,context)];
     if (has("repository")) return assistantReply(context.repository ? "Here’s the GitHub repository for " + name + "." : "A repository link for " + name + " isn’t listed.",
       context.repository ? [assistantLink("Project repository ↗",context.repository)] : actions);
-    if (has("contribution")) return assistantReply(context.intervention.replace(/^I /,"Shoumil "),actions);
+    if (context.release && has("release")) {
+      return assistantReply(name + " · " + context.status + ". The Windows x64 installer is on the GitHub release page.",
+        [assistantLink("Windows release ↗",context.release),...actions]);
+    }
+    if (context.url && has("website")) return assistantReply("Here’s the website for " + name + ".",[assistantLink("Visit website ↗",context.url),...actions]);
+    if (has("contribution")) return assistantReply("Shoumil’s role: " + context.role + ".\n\n“" + context.intervention + "”",actions);
+    if (context.release && has("capabilities") && !has("stack")) {
+      return assistantReply("From Shoumil’s case file:\n“" + context.problem + "”\n\n“" + context.intervention + "”",actions);
+    }
     if (has("status")) {
-      if (context.url) actions.push(assistantLink("Visit " + name + " ↗",context.url));
-      return assistantReply(context.outcome || context.status,actions);
+      if (context.url) actions.push(assistantLink("Visit website ↗",context.url));
+      if (context.release) actions.push(assistantLink("Windows release ↗",context.release));
+      return assistantReply(context.release ? name + " · " + context.status + "." : context.outcome || context.status,actions);
     }
     if (has("stack")) return assistantReply(name + " uses " + context.stack.join(", ") + ".",actions);
     if (has("media")) return assistantReply(context.gallery?.length ? "The " + name + " case file includes " + context.gallery.length + " screenshots." :
       "There aren’t any screenshots in the " + name + " case file yet.",actions);
-    if (project || contextual && has("definition")) return assistantReply(context.problem,actions);
+    if (project || contextual && has("definition")) {
+      return assistantReply((context.release ? name + " · " + context.status + ".\n\n" : "") + "“" + context.problem + "”",actions);
+    }
   }
   if (other) {
     return assistantReply(other.description,other.repository ? [assistantLink("Project repository ↗",other.repository)] :
@@ -207,7 +226,7 @@ function answerPortfolioQuestion(question) {
     return assistantReply(p.projects.map(item=>projectName(item) + " · " + item.status).join("\n"),[assistantApp("projects","Open Projects")]);
   }
   if (has("about")) {
-    return assistantReply("Here’s how Shoumil introduces himself:\n“" + p.founderNote.split("\n\n")[0] + "”",[assistantApp("founder","Open About Me")]);
+    return assistantReply("Here’s how Shoumil introduces himself:\n“" + p.founderNote.split("\n\n").slice(0,2).join("\n\n") + "”",[assistantApp("founder","Open About Me")]);
   }
   if (has("interests")) {
     return assistantReply(p.systems.map(item=>item.title + ": “" + item.description + "”").join("\n\n"),[assistantApp("systems","Open Systems")]);

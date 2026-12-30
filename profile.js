@@ -31,11 +31,12 @@ const ownerProfile = {
   skillGroups: [
     { label: "Programming languages", tools: ["C", "Java", "Python", "JavaScript"] },
     { label: "Frontend", tools: ["HTML", "CSS", "React.js", "Tailwind CSS"] },
-    { label: "Backend", tools: ["Node.js", "Express.js", "REST APIs"] },
+    { label: "Backend", tools: ["Node.js", "Express.js", "REST APIs", "JWT"] },
     { label: "Databases", tools: ["MongoDB", "Mongoose"] },
     { label: "Tools", tools: ["GitHub", "Vite"] },
+    { label: "Desktop software", tools: ["Electron", "electron-builder", "Windows packaging"] },
     { label: "Deployment", tools: ["Vercel", "Render"] },
-    { label: "Local AI & document processing", tools: ["Ollama", "Local LLMs", "Qwen3 4B", "nomic-embed-text", "Embeddings", "RAG", "PDF processing"] },
+    { label: "Local AI & document processing", tools: ["Ollama", "Local LLMs", "Qwen3 4B", "Qwen2.5-VL", "Nomic Embed Text", "Vector embeddings", "Semantic search", "RAG", "PDF and image processing"] },
   ],
   skillsProjectId: "documind",
   // Social records accept { network, handle, url }. Add only approved public profiles.
@@ -45,8 +46,30 @@ const ownerProfile = {
     { network: "Instagram", handle: "@shoum_217", url: "https://www.instagram.com/shoum_217/" },
   ],
   // Project records accept { id, name, client, category, dates, role, problem, intervention,
-  // outcome, outcomeStatus, url, repository, status, stack, gallery, featured }.
+  // outcome, outcomeStatus, url, repository, release, status, stack, gallery, featured }.
   projects: [
+    {
+      id: "documind",
+      name: "DocuMind – Offline AI Study Assistant",
+      category: "Desktop Software & Local AI",
+      role: "Creator, Designer and Developer",
+      status: "Released v1.0.0 · Windows x64",
+      problem: "I built DocuMind so students could ask questions about lecture PDFs and screenshots and turn their own materials into quizzes, flashcards, and summaries. After first-time setup and model downloads, study sessions run offline with local AI inference.",
+      intervention: "I started with a MERN web app and turned it into an Electron desktop application. I built a retrieval-augmented generation (RAG) pipeline that extracts and chunks PDF text, creates vector embeddings with Nomic Embed Text, and uses semantic search to find relevant passages for Qwen3 4B. I added Qwen2.5-VL for screenshot and image understanding, so a single question can draw on both an attached image and a PDF. I also implemented streaming responses with cancellation, local authentication and persistent study data, a first-time setup wizard, and local AI model management.",
+      outcome: "I packaged the desktop app with electron-builder, published a Windows x64 installer on GitHub as v1.0.0, and launched a website to introduce DocuMind and help students find the download.",
+      stack: [
+        "React", "Vite", "Electron", "Node.js", "Express.js", "MongoDB", "Mongoose", "Ollama",
+        "Qwen3 4B", "Qwen2.5-VL", "Nomic Embed Text", "RAG", "REST APIs", "JWT", "electron-builder",
+      ],
+      url: "https://documind-local.vercel.app/",
+      repository: "https://github.com/shoum217-cpu/DocuMind",
+      release: "https://github.com/shoum217-cpu/DocuMind/releases/tag/v1.0.0",
+      gallery: [
+        { src:"assets/projects/documind-home.webp", width:1600, height:758, caption:"Study workspace", alt:"DocuMind home with a question box and shortcuts for summaries, quizzes, flashcards, and topic explanations." },
+        { src:"assets/projects/documind-answer.webp", width:947, height:906, caption:"Answer grounded in an uploaded PDF", alt:"DocuMind answering a question about DNS using an attached PDF." },
+      ],
+      featured: true,
+    },
     {
       id: "findit",
       name: "FindIt – MIT Bengaluru Lost & Found Platform",
@@ -63,29 +86,6 @@ const ownerProfile = {
       gallery: [
         { src:"assets/projects/findit-home.webp", width:1600, height:822, caption:"FindIt home", alt:"FindIt home page with lost and found item cards and reporting actions." },
         { src:"assets/projects/findit-report.webp", width:1600, height:849, caption:"Report an item", alt:"FindIt reporting form with lost or found options and an image upload field for AI-assisted identification." },
-      ],
-      featured: true,
-    },
-    {
-      id: "documind",
-      name: "DocuMind – Offline AI-Powered Document Assistant",
-      category: "Local AI & document tools",
-      role: "Designer and developer",
-      status: "Working local prototype",
-      problem: "DocuMind is a locally running document assistant for uploading PDFs, asking questions about their contents, and generating summaries and study material such as multiple-choice questions. It uses local models through Ollama.",
-      intervention: "I built the React frontend and Node.js and Express backend, implemented PDF uploads and text extraction, and integrated MongoDB for document and chat persistence. I used Qwen3 4B for local question answering and nomic-embed-text for embeddings. I implemented document chunking, semantic search, and retrieval-augmented generation, and developed chat history, document management, and the interface.",
-      outcome: "Functional local prototype. I’m refining the interface and continuing work on authentication. Testing the complete workflow without an internet connection is still pending.",
-      outcomeStatus: "creator-reported",
-      stack: [
-        "React", "Vite", "CSS", "Node.js", "Express.js", "MongoDB",
-        "Ollama (Qwen3 4B)", "nomic-embed-text", "RAG",
-        "REST APIs", "Multer", "PDF parsing",
-      ],
-      url: "",
-      repository: "https://github.com/shoum217-cpu/DocuMind",
-      gallery: [
-        { src:"assets/projects/documind-home.webp", width:1600, height:758, caption:"Study workspace", alt:"DocuMind home with a question box and shortcuts for summaries, quizzes, flashcards, and topic explanations." },
-        { src:"assets/projects/documind-answer.webp", width:947, height:906, caption:"Answer grounded in an uploaded PDF", alt:"DocuMind answering a question about DNS using an attached PDF." },
       ],
       featured: true,
     },
@@ -130,13 +130,13 @@ const ownerProfile = {
       ],
     },
     { title: "Deployed a campus lost-and-found platform", story: "I contributed to the backend and deployment of FindIt, a full-stack project built around a campus problem.", projectId: "findit" },
-    { title: "Built a local document assistant", story: "I built DocuMind to explore how document processing, semantic retrieval, and local models can support studying.", projectId: "documind" },
+    { title: "Released DocuMind v1.0.0 for Windows", story: "I took DocuMind from a MERN web app to an installable Electron desktop app. Building the first-run setup and model management taught me what it takes to ship a local AI tool someone can install and use on their own machine.", projectId: "documind" },
     { title: "Worked on a team research experiment", story: "In Zero Latency, I helped prepare data, train the model, and experiment with predicting motion further into the future.", projectId: "zero-latency" },
   ],
   services: [],
   systems: [
     { title: "Build from scratch", description: "I learn best by building something I can run and change. I like tracing how a request moves through the interface, API, and database so I understand what each part does.", projectId: "findit" },
-    { title: "Follow the data", description: "In DocuMind, I traced the path from an uploaded PDF through text extraction, chunking, embeddings, and semantic retrieval to the context sent to the local model.", projectId: "documind" },
+    { title: "Follow the data", description: "In DocuMind, I traced PDF passages from extraction and chunking through embeddings and semantic retrieval. I also built a path for image inputs so the app could combine what it sees in a screenshot with context retrieved from a PDF.", projectId: "documind" },
     { title: "Debug and experiment", description: "When something breaks, I try to reproduce it and isolate the part that failed. I’m exploring AI-powered apps, local LLMs, RAG, and data structures and algorithms." },
   ],
   videos: [],
@@ -144,6 +144,6 @@ const ownerProfile = {
   articles: [],
   specialDates: [],
   voiceAgent: { url: "", description: "" },
-  founderNote: "I’m Shoumil, a Computer Science & Engineering student at Manipal Institute of Technology, Bengaluru. I enjoy taking an idea from a sketch to something I can run. I like building from scratch, figuring out how the pieces of an app talk to each other, and debugging until I understand what went wrong.\n\nDocuMind is a good example. I wanted to know what it takes to make an AI assistant answer questions about a PDF locally, so I put together the document pipeline, retrieval, and model integration myself. I’m still exploring local LLMs, RAG, and DSA.\n\nI also enjoy working with other people. I’ve collaborated on a trajectory prediction experiment and helped plan and run student events through the SDG Club. I’m always open to a good hackathon or an interesting problem to build around.",
+  founderNote: "I’m Shoumil, a Computer Science & Engineering student at Manipal Institute of Technology, Bengaluru. I enjoy taking an idea from a sketch to something I can run. I like building from scratch, figuring out how the pieces of an app talk to each other, and debugging until I understand what went wrong.\n\nMy flagship project is DocuMind, an offline AI study assistant I designed and released for Windows. I took it from a MERN web app to an Electron desktop app that lets students ask questions about PDFs and screenshots, then turn those materials into study aids.\n\nI also enjoy working with other people. I’ve collaborated on a trajectory prediction experiment and helped plan and run student events through the SDG Club. I’m always open to a good hackathon or an interesting problem to build around.",
   transmissions: ["Currently exploring local AI, full-stack software, and data structures."],
 };

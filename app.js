@@ -612,17 +612,18 @@ function projectDetail(root,project) {
   if (project.outcome && project.outcomeStatus !== "private") {
     const outcome = entry(root,"Current status and outcome",project.outcome);
     const status = project.outcomeStatus === "creator-reported" ? "Creator-reported" : project.outcomeStatus;
-    outcome.append(create("small",status || "Verification status pending"));
+    if (status || !project.release) outcome.append(create("small",status || "Verification status pending"));
   }
   const resources = entry(root,"Project links and media");
   const urls = create("div",null,"toolbar");
-  const live = link(project.archived ? "Open archived work ↗" : "Visit project ↗",project.url);
-  const source = link("Project repository ↗",project.repository);
-  if (live || source) urls.append(live,source);
+  const live = link(project.archived ? "Open archived work ↗" : project.release ? "Visit website ↗" : "Visit project ↗",project.url);
+  const source = link(project.release ? "GitHub repository ↗" : "Project repository ↗",project.repository);
+  const release = link("Windows release ↗",project.release,"primary");
+  urls.append(...[live,source,release].filter(Boolean));
   if (urls.childElementCount) resources.append(urls);
   if (project.resourceStatus) resources.append(create("p",project.resourceStatus));
   else {
-    if (!live) resources.append(create("p",project.status === "Working local prototype" ? "Live demo unavailable · Runs locally" : "Live demo · TBD"));
+    if (!live) resources.append(create("p","Live demo · TBD"));
     if (!source) resources.append(create("p","Project repository · TBD"));
     if (!gallery && !webUrl(project.image)) resources.append(create("p","Screenshots · TBD"));
   }
@@ -881,7 +882,7 @@ function caseFiles(root) {
   }
   function render() {
     files.replaceChildren();
-    const filtered = cases.filter(project => [project.name,project.client,project.category].some(value => String(value || "").toLowerCase().includes(search.value.toLowerCase())));
+    const filtered = cases.filter(project => [project.name,project.client,project.category,project.status].some(value => String(value || "").toLowerCase().includes(search.value.toLowerCase())));
     if (!filtered.includes(selected)) selected = filtered[0];
     const rows = filtered.map(project => {
       const row = button(null,() => {
@@ -968,7 +969,11 @@ const query = $("#query");
 let matching = [], active = 0;
 const commands = [
   ...enabledApps.map(app => ({name:app.name,kind:"App",keywords:app.description,icon:app.icon,run:() => openApp(app.id,$("#search"))})),
-  ...(isEnabled("projects") ? profile.projects.map(project => ({name:project.name,kind:"Project",keywords:[project.client,project.category].join(" "),icon:"folder",run:() => openApp("projects",$("#search"),{project})})) : []),
+  ...(isEnabled("projects") ? profile.projects.map(project => ({
+    name:project.name,kind:"Project",icon:"folder",
+    keywords:[project.client,project.category,project.status,...(project.stack || []),project.release && "Windows release Windows installer"].filter(Boolean).join(" "),
+    run:() => openApp("projects",$("#search"),{project}),
+  })) : []),
   ...(isEnabled("contact") ? profile.services.map(service => ({name:service.name || service,kind:"Service",keywords:"contact",icon:"mail",run:() => openApp("contact",$("#search"))})) : []),
   ...(isEnabled("notes") ? profile.articles.map(article => ({name:article.title,kind:"Article",keywords:article.description,icon:"book",run:() => openApp("notes",$("#search"))})) : []),
   ...(isEnabled("proof") ? profile.testimonials.map(item => ({name:item.title,kind:"Proof",keywords:item.context,icon:"video",run:() => openApp("proof",$("#search"))})) : []),
